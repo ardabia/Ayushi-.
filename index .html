@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Ashi ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap');
+        body { margin: 0; padding: 0; background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%); font-family: 'Poppins', sans-serif; overflow-x: hidden; color: #4a4a4a; }
+        
+        /* SCREEN 1: The Question */
+        #screen1 { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; z-index: 10; }
+        h1 { font-family: 'Dancing Script', cursive; font-size: 3rem; color: #d63384; margin: 0 20px; }
+        
+        .btn-container { margin-top: 30px; position: relative; height: 60px; width: 320px; }
+        
+        button { padding: 12px 30px; font-size: 1.2rem; border: none; border-radius: 50px; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.2); transition: transform 0.2s; font-weight: bold; }
+        
+        #yesBtn { background-color: #ff4757; color: white; position: absolute; left: 20px; z-index: 5; }
+        #noBtn { background-color: #ffffff; color: #333; position: absolute; right: 20px; z-index: 4; }
+
+        /* SCREEN 2: The Content */
+        #mainContent { display: none; padding: 20px; animation: fadeIn 2s; }
+        .section { background: rgba(255, 255, 255, 0.95); margin: 20px auto; padding: 25px; border-radius: 20px; max-width: 600px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; }
+        .photo-frame { background: white; padding: 10px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); margin: 20px 0; transform: rotate(-3deg); }
+        .photo-frame:nth-child(even) { transform: rotate(3deg); }
+        img { width: 100%; border-radius: 5px; }
+        
+        .bollywood-quote { font-family: 'Dancing Script', cursive; font-size: 1.6rem; color: #c0392b; margin: 20px 0; font-weight: bold; }
+        .letter { text-align: left; line-height: 1.8; font-size: 1.05rem; padding: 15px; }
+        .highlight { color: #ff4757; font-weight: bold; }
+        
+        /* Kiss Animation */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+        .kiss-anim {
+            display: inline-block;
+            font-size: 3rem;
+            margin: 0 10px;
+            animation: heartbeat 1s infinite;
+        }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .music-btn { position: fixed; top: 20px; right: 20px; background: white; padding: 10px; border-radius: 50%; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <button class="music-btn" onclick="toggleMusic()">🎵</button>
+    <audio id="bgMusic" loop>
+        <source src="preetre.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="screen1">
+        <h1>Ashi, Will you be my Valentine? 🌹</h1>
+        <p>I have a question for you...</p>
+        <div class="btn-container">
+            <button id="yesBtn" onclick="startJourney()">YES! ❤️</button>
+            <button id="noBtn" onclick="moveButton()" ontouchstart="moveButton()">No 💔</button>
+        </div>
+    </div>
+
+    <div id="mainContent">
+        <div class="section">
+            <h1>Yay! I knew it! 😘</h1>
+            <p>You just made your Akku the happiest man alive.</p>
+        </div>
+
+        <div class="section">
+            <div class="photo-frame">
+                <img src="photo1.jpg" alt="Us">
+            </div>
+            <p class="bollywood-quote">"Oye Rabba main toh mar gaya oye... <br>Shudai mujhe kar gaya oye..."</p>
+            <div style="margin: 20px 0;">
+                <span class="kiss-anim">😘</span>
+                <span class="kiss-anim">😘</span>
+                <span class="kiss-anim">😘</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Ajmer to Lucknow ✈️</h2>
+            <p>They say distance makes the heart grow fonder. Even though I am in Ajmer and you are in Lucknow, you are always the first thought in my mind.</p>
+        </div>
+
+        <div class="section">
+            <div class="photo-frame">
+                <img src="photo2.jpg" alt="Memory 2">
+            </div>
+            <p class="bollywood-quote">"Main udna chahta hoon, daudna chahta hoon... bus rukna nahi chahta. Par tumhare saath." 🌍</p>
+            <div class="photo-frame">
+                <img src="photo3.jpg" alt="Memory 3">
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>A Letter from My Heart 💌</h2>
+            <div class="letter">
+                <p>My Dearest <span class="highlight">Ashi</span>,</p>
+                <p>As I sit here writing this, my mind goes back to where it all began. Do you remember <span class="highlight">14th Sep 2019</span>? That day changed everything for me. And then came <span class="highlight">6th Oct 2019</span>... that day is etched in my heart forever.</p>
+                <p>We have come such a long way since those dates. I know the distance between Ajmer and Lucknow feels hard sometimes. I miss your smile, I miss our talks, and I miss just being near you. But I promise you, this distance is only temporary.</p>
+                <p>Soon, we won't need flights or trains to see each other; we will be planning our dream travels together, just like we always talk about. You are my favorite adventure, Ashi.</p>
+                <p>Thank you for being mine.</p>
+                <p>Happy Valentine's Day, my love.</p>
+                <br>
+                <p><strong>Forever Yours,</strong><br>Your Akku ❤️</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="photo-frame">
+                <img src="photo4.jpg" alt="Memory 4">
+            </div>
+            <p class="bollywood-quote">"Still crushing on you even though you are already mine." 🫠❤️</p>
+            <p>See you soon!</p>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const screen1 = document.getElementById('screen1');
+        const mainContent = document.getElementById('mainContent');
+        const music = document.getElementById('bgMusic');
+
+        const noTexts = [
+            "No 💔", 
+            "Really Ashi? 🥺", 
+            "Akku will cry! 😭", 
+            "Don't do this! 😤", 
+            "Please Baby! 🥺", 
+            "Just click Yes! 💖"
+        ];
+        let textIndex = 0;
+
+        function moveButton() {
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 150);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+            textIndex = (textIndex + 1) % noTexts.length;
+            noBtn.innerText = noTexts[textIndex];
+            
+            noBtn.style.transform = "scale(0.9)";
+            setTimeout(() => { noBtn.style.transform = "scale(1)"; }, 200);
+        }
+
+        function startJourney() {
+            screen1.style.display = 'none';
+            mainContent.style.display = 'block';
+            music.play().catch(error => { console.log("Auto-play prevented."); });
+            document.body.style.background = "#ffe6e6";
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+            } else {
+                music.pause();
+            }
+        }
+    </script>
+</body>
+</html>
